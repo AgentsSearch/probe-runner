@@ -1,0 +1,20 @@
+# Probe Runner Configuration
+execution:
+  # Per-probe timeout (seconds) — overridden by probe.timeout_seconds if set
+  default_probe_timeout: 30
+  # Total timeout for all probes in a request (seconds)
+  max_total_timeout: 120
+  # Max concurrent probes per agent
+  max_concurrency: 5
+
+mcp:
+  # Connection timeout for MCP session init (seconds)
+  connect_timeout: 15
+  # Transport preference order
+  transport_preference:
+    - "streamable-http"
+    - "sse"
+
+server:
+  host: "0.0.0.0"
+  port: 8001
