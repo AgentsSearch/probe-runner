@@ -1,0 +1,37 @@
+{
+  "agent_id": "test-agent-001",
+  "probes": [
+    {
+      "probe_id": "probe-001",
+      "targets_subtask": "subtask-1",
+      "tool": "get_weather",
+      "arguments": {"city": "London"},
+      "estimated_difficulty": 0.3,
+      "discrimination": 1.2,
+      "rubric": [
+        {"name": "accuracy", "weight": 0.6, "criteria": "Returns valid weather data", "pass_threshold": "temperature field present"},
+        {"name": "completeness", "weight": 0.4, "criteria": "Includes humidity and wind", "pass_threshold": "at least 2 extra fields"}
+      ],
+      "timeout_seconds": 15,
+      "priority": "PRIMARY"
+    },
+    {
+      "probe_id": "probe-002",
+      "targets_subtask": "subtask-2",
+      "tool": "search_web",
+      "arguments": {"query": "Python asyncio tutorial"},
+      "estimated_difficulty": 0.5,
+      "discrimination": 1.0,
+      "rubric": [
+        {"name": "relevance", "weight": 0.7, "criteria": "Results relate to query", "pass_threshold": "top result is relevant"},
+        {"name": "format", "weight": 0.3, "criteria": "Structured results", "pass_threshold": "has title and URL"}
+      ],
+      "timeout_seconds": 20,
+      "priority": "SECONDARY"
+    }
+  ],
+  "total_timeout": 60,
+  "remotes": [
+    {"type": "streamable-http", "url": "http://localhost:9000/mcp"}
+  ]
+}
