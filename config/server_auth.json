@@ -1,0 +1,120 @@
+{
+  "apify.actor": {
+    "auth_type": "api_key",
+    "match": "suffix",
+    "header": "Authorization",
+    "prefix": "Bearer",
+    "env_var": "APIFY_API_TOKEN",
+    "notes": "Matches any *.apify.actor hostname"
+  },
+  "mcp.carsxe.com": {
+    "auth_type": "api_key",
+    "header": "X-API-Key",
+    "env_var": "CARSXE_API_KEY",
+    "notes": "Also accepts Authorization Bearer or ?key= query param"
+  },
+  "mcp.lilo.property": {
+    "auth_type": "api_key",
+    "header": "X-API-Key",
+    "env_var": "LILO_API_KEY"
+  },
+  "mcp.stripe.com": {
+    "auth_type": "oauth_client_credentials",
+    "client_id_env": "STRIPE_MCP_CLIENT_ID",
+    "client_secret_env": "STRIPE_MCP_CLIENT_SECRET"
+  },
+  "mcp.monday.com": {
+    "auth_type": "oauth_client_credentials",
+    "client_id_env": "MONDAY_MCP_CLIENT_ID",
+    "client_secret_env": "MONDAY_MCP_CLIENT_SECRET"
+  },
+  "mcp.atlassian.com": {
+    "auth_type": "oauth_client_credentials",
+    "client_id_env": "ATLASSIAN_MCP_CLIENT_ID",
+    "client_secret_env": "ATLASSIAN_MCP_CLIENT_SECRET"
+  },
+  "llmopt.metavert.io": {
+    "auth_type": "oauth_client_credentials",
+    "client_id_env": "METAVERT_MCP_CLIENT_ID",
+    "client_secret_env": "METAVERT_MCP_CLIENT_SECRET",
+    "scopes": "mcp:read mcp:write"
+  },
+  "proto.rostro.dev": {
+    "auth_type": "oauth_client_credentials",
+    "client_id_env": "ROSTRO_MCP_CLIENT_ID",
+    "client_secret_env": "ROSTRO_MCP_CLIENT_SECRET"
+  },
+  "mcp.trayd.ai": {
+    "auth_type": "oauth_client_credentials",
+    "client_id_env": "TRAYD_MCP_CLIENT_ID",
+    "client_secret_env": "TRAYD_MCP_CLIENT_SECRET"
+  },
+  "brave.run.tools": {
+    "auth_type": "smithery_config",
+    "config_fields": {
+      "braveApiKey": {"env_var": "BRAVE_API_KEY", "required": true}
+    }
+  },
+  "linkup-mcp-server--linkupplatform.run.tools": {
+    "auth_type": "smithery_config",
+    "config_fields": {
+      "apiKey": {"env_var": "LINKUP_API_KEY", "required": true}
+    }
+  },
+  "perplexity-search--arjunkmrm.run.tools": {
+    "auth_type": "smithery_config",
+    "config_fields": {
+      "perplexityApiKey": {"env_var": "PERPLEXITY_API_KEY", "required": true},
+      "model": {"env_var": "PERPLEXITY_MODEL"},
+      "maxTokens": {"env_var": "PERPLEXITY_MAX_TOKENS"},
+      "temperature": {"env_var": "PERPLEXITY_TEMPERATURE"}
+    }
+  },
+  "mcp-runware--elijahdev0.run.tools": {
+    "auth_type": "smithery_config",
+    "config_fields": {
+      "RUNWARE_API_KEY": {"env_var": "RUNWARE_API_KEY", "required": true}
+    }
+  },
+  "technical-analysis-mcp--ta-mcp.run.tools": {
+    "auth_type": "smithery_config",
+    "config_fields": {
+      "serverToken": {"env_var": "TA_MCP_SERVER_TOKEN", "required": true}
+    }
+  },
+  "supercolony-mcp--supercolony.run.tools": {
+    "auth_type": "smithery_config",
+    "config_fields": {
+      "apiKey": {"env_var": "SUPERCOLONY_API_KEY", "required": true}
+    }
+  },
+  "agentlore.vercel.app": {
+    "auth_type": "api_key",
+    "header": "Authorization",
+    "prefix": "Bearer",
+    "env_var": "AGENTLORE_API_KEY"
+  },
+  "industry.indicate-data.io": {
+    "auth_type": "api_key",
+    "header": "Authorization",
+    "prefix": "Bearer",
+    "env_var": "INDICATE_API_KEY"
+  },
+  "powersun.vip": {
+    "auth_type": "api_key",
+    "header": "X-API-Key",
+    "env_var": "POWERSUN_API_KEY"
+  },
+  "mcp.sanity.io": {
+    "auth_type": "api_key",
+    "header": "Authorization",
+    "prefix": "Bearer",
+    "env_var": "SANITY_API_TOKEN"
+  },
+  "app.varrd.com": {
+    "auth_type": "api_key",
+    "header": "Authorization",
+    "prefix": "Bearer",
+    "env_var": "VARRD_API_KEY"
+  }
+}

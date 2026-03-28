@@ -5,7 +5,13 @@ from __future__ import annotations
 import time
 from unittest.mock import MagicMock
 
-from mcp.types import CallToolResult, TextContent, ImageContent, EmbeddedResource
+from mcp.types import (
+    CallToolResult,
+    TextContent,
+    ImageContent,
+    EmbeddedResource,
+    TextResourceContents,
+)
 
 from src.trajectory import extract_output, make_step, StepTimer
 
@@ -65,6 +71,19 @@ class TestExtractOutput:
         result = CallToolResult(content=[TextContent(type="text", text="only")])
         assert extract_output(result) == "only"
 
+    def test_embedded_resource(self):
+        resource = TextResourceContents(
+            uri="file:///tmp/data.txt",
+            mimeType="text/plain",
+            text="resource content",
+        )
+        result = CallToolResult(
+            content=[EmbeddedResource(type="resource", resource=resource)]
+        )
+        output = extract_output(result)
+        assert output["type"] == "resource"
+        assert output["uri"] == "file:///tmp/data.txt"
+
     def test_mixed_content(self):
         result = CallToolResult(
             content=[
@@ -76,6 +95,18 @@ class TestExtractOutput:
         assert len(output) == 2
         assert output[0] == "info"
         assert output[1]["type"] == "image"
+
+    def test_unknown_content_type(self):
+        """Unknown content types are stringified via the else branch."""
+        mock_block = MagicMock()
+        mock_block.__str__ = lambda self: "unknown-block"
+
+        # Build a CallToolResult then swap in the mock to bypass Pydantic validation
+        result = CallToolResult(content=[TextContent(type="text", text="placeholder")])
+        result.content = [mock_block]
+
+        output = extract_output(result)
+        assert "unknown-block" in str(output)
 
 
 class TestStepTimer:

@@ -125,6 +125,22 @@ class TestExecuteEndpoint:
         assert len(results) == 1
         assert results[0]["success"] is False
 
+    async def test_execute_empty_probes(self, mock_mcp):
+        """Request with empty probes list returns empty results."""
+        payload = {
+            "agent_id": "agent-1",
+            "probes": [],
+            "total_timeout": 30,
+            "remotes": [{"type": "streamable-http", "url": "http://localhost:9000/mcp"}],
+        }
+
+        transport = ASGITransport(app=app)
+        async with AsyncClient(transport=transport, base_url="http://test") as client:
+            resp = await client.post("/execute", json=payload)
+
+        assert resp.status_code == 200
+        assert resp.json() == []
+
     async def test_execute_invalid_payload(self):
         """Bad payload returns 422."""
         transport = ASGITransport(app=app)

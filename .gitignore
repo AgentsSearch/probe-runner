@@ -12,5 +12,6 @@ venv/
 .ruff_cache/
 htmlcov/
 .coverage
+logs/
 CLAUDE.md
 MEMORY.md

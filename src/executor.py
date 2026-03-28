@@ -8,6 +8,7 @@ from typing import Any
 
 from mcp import ClientSession
 
+from src.mcp_client import _unwrap_exception
 from src.models import ActionStep, Probe, ProbeExecutionResult
 from src.trajectory import extract_output, make_step, StepTimer
 
@@ -28,6 +29,7 @@ async def execute_probe(
 
     Returns ProbeExecutionResult with full trajectory on success or failure.
     """
+    logger.info("[%s] Starting probe: tool=%s args=%s", probe.probe_id, probe.tool, probe.arguments)
     trajectory: list[ActionStep] = []
     total_timer = StepTimer()
 
@@ -35,9 +37,11 @@ async def execute_probe(
         with total_timer:
             # Step 1: Discover tools
             tool_names = await _discover_tools(session, trajectory)
+            logger.debug("[%s] Discovered %d tools: %s", probe.probe_id, len(tool_names), sorted(tool_names))
 
             # Verify target tool exists
             if probe.tool not in tool_names:
+                logger.warning("[%s] Tool '%s' not found in %s", probe.probe_id, probe.tool, sorted(tool_names)[:10])
                 return ProbeExecutionResult(
                     agent_id=agent_id,
                     probe_id=probe.probe_id,
@@ -49,7 +53,9 @@ async def execute_probe(
                 )
 
             # Step 2: Call tool with timeout
+            logger.info("[%s] Calling tool '%s' (timeout=%ds)", probe.probe_id, probe.tool, probe.timeout_seconds)
             output = await _call_tool(session, probe, trajectory)
+            logger.info("[%s] Tool returned successfully", probe.probe_id)
 
         return ProbeExecutionResult(
             agent_id=agent_id,
@@ -61,6 +67,7 @@ async def execute_probe(
         )
 
     except asyncio.TimeoutError:
+        logger.warning("[%s] Timed out after %ds", probe.probe_id, probe.timeout_seconds)
         trajectory.append(make_step("timeout", error=f"Probe timed out after {probe.timeout_seconds}s"))
         return ProbeExecutionResult(
             agent_id=agent_id,
@@ -72,7 +79,9 @@ async def execute_probe(
             error_info=f"Timeout after {probe.timeout_seconds}s",
         )
     except Exception as exc:
-        trajectory.append(make_step("error", error=str(exc)))
+        detail = _unwrap_exception(exc)
+        logger.error("[%s] Unexpected error: %s", probe.probe_id, detail, exc_info=True)
+        trajectory.append(make_step("error", error=detail))
         return ProbeExecutionResult(
             agent_id=agent_id,
             probe_id=probe.probe_id,
@@ -80,7 +89,7 @@ async def execute_probe(
             trajectory=trajectory,
             latency_ms=total_timer.elapsed_ms,
             success=False,
-            error_info=str(exc),
+            error_info=detail,
         )
 
 

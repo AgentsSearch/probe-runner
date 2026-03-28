@@ -109,6 +109,25 @@ class TestExecuteProbe:
         assert not result.success
         assert "connection lost" in result.error_info
 
+    async def test_list_tools_failure(self):
+        session = _mock_session(["echo"])
+        session.list_tools.side_effect = RuntimeError("session closed")
+        probe = _make_probe()
+
+        result = await execute_probe(session, probe, "agent-1")
+
+        assert not result.success
+        assert "session closed" in result.error_info
+
+    async def test_empty_tool_list(self):
+        session = _mock_session([])
+        probe = _make_probe(tool="echo")
+
+        result = await execute_probe(session, probe, "agent-1")
+
+        assert not result.success
+        assert "not found" in result.error_info
+
     async def test_trajectory_records_latency(self):
         session = _mock_session(["echo"])
         probe = _make_probe()

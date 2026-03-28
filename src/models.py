@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field
 class RemoteEndpoint(BaseModel):
     type: Literal["streamable-http", "sse"]
     url: str
+    headers: dict[str, str] = {}
 
 
 class RubricDimension(BaseModel):
